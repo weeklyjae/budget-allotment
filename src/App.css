@@ -338,6 +338,7 @@
   display: flex;
   align-items: center;
   flex: 1;
+  min-width: 0;
   gap: 6px;
   position: relative;
 }
@@ -489,7 +490,9 @@
   background: transparent;
   border: none;
   outline: none;
-  width: 120px;
+  width: 100%;
+  min-width: 0;
+  flex: 1;
 }
 
 .tile-top-actions {
@@ -511,6 +514,21 @@
 .tile-action-icon-btn:hover {
   color: var(--text-main);
   background: rgba(255, 255, 255, 0.06);
+}
+
+.savings-tile.is-archived {
+  opacity: 0.78;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.tile-action-icon-btn.archive:hover {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.tile-action-icon-btn.restore:hover {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.12);
 }
 
 .tile-action-icon-btn.delete:hover {
@@ -635,7 +653,86 @@
 .cutoffs-list {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
+}
+
+.cutoffs-section-header {
+  margin-bottom: 0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cutoffs-heading-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.current-month-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.cutoffs-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cutoff-view-tabs {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.cutoff-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 5px;
+  transition: all 0.15s ease;
+}
+
+.cutoff-tab-btn:hover {
+  color: var(--text-main);
+}
+
+.cutoff-tab-btn.active {
+  background: rgba(99, 102, 241, 0.18);
+  color: #e0e7ff;
+  box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.35);
+}
+
+.tab-count-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
+
+.cutoff-tab-btn.active .tab-count-badge {
+  background: rgba(99, 102, 241, 0.28);
+  color: #c7d2fe;
 }
 
 .cutoff-card {
@@ -646,6 +743,118 @@
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.cutoff-card.is-archived {
+  border-color: rgba(255, 255, 255, 0.06);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.008) 100%), rgba(12, 15, 24, 0.55);
+}
+
+/* Single Cutoff Table Arrow Navigator */
+.cutoff-carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(18, 22, 34, 0.65);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.cutoff-nav-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.cutoff-nav-arrow:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 0.18);
+  border-color: rgba(99, 102, 241, 0.45);
+  color: #e0e7ff;
+}
+
+.cutoff-nav-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.cutoff-nav-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cutoff-nav-current-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.cutoff-nav-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cutoff-nav-counter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.cutoff-nav-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cutoff-nav-pill {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  padding: 3px 9px;
+  border-radius: 999px;
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.15s ease;
+}
+
+.cutoff-nav-pill:hover {
+  color: var(--text-main);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.cutoff-nav-pill.active {
+  color: #e0e7ff;
+  background: rgba(99, 102, 241, 0.18);
+  border-color: rgba(99, 102, 241, 0.4);
 }
 
 .cutoff-header-row {
@@ -663,6 +872,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  flex: 1;
+  min-width: 170px;
 }
 
 .cutoff-accent-badge {
@@ -670,6 +881,11 @@
   height: 16px;
   border-radius: 2px;
   background: #6366f1;
+  flex-shrink: 0;
+}
+
+.cutoff-accent-badge.archived {
+  background: #64748b;
 }
 
 .cutoff-title-input {
@@ -679,6 +895,47 @@
   background: transparent;
   border: none;
   outline: none;
+  width: 100%;
+}
+
+.cutoff-meta-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cutoff-month-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.cutoff-month-wrap:hover,
+.cutoff-month-wrap:focus-within {
+  border-color: rgba(99, 102, 241, 0.45);
+}
+
+.cutoff-month-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.cutoff-month-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #cbd5e1;
+  color-scheme: dark;
+  cursor: pointer;
 }
 
 /* Cutoff Salary Net Pay Input Field */
@@ -724,7 +981,7 @@
 .cutoff-header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .btn-table-action {
@@ -746,6 +1003,27 @@
   border-color: rgba(99, 102, 241, 0.4);
 }
 
+.btn-icon-archive {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  color: var(--text-dim);
+  transition: all 0.15s ease;
+}
+
+.btn-icon-archive:hover {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.btn-icon-archive.restore:hover {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.12);
+}
+
 .btn-icon-del {
   display: flex;
   align-items: center;
@@ -759,6 +1037,131 @@
 .btn-icon-del:hover {
   color: var(--danger);
   background: rgba(239, 68, 68, 0.1);
+}
+
+/* Archive View */
+.archive-info-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: rgba(99, 102, 241, 0.06);
+  border: 1px solid rgba(99, 102, 241, 0.16);
+  border-radius: 8px;
+  padding: 10px 14px;
+  line-height: 1.4;
+}
+
+.archive-info-note strong {
+  color: #c7d2fe;
+  font-weight: 600;
+}
+
+.archive-month-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.archive-month-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  width: 100%;
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: rgba(18, 22, 34, 0.72);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.archive-month-header:hover {
+  background: rgba(24, 30, 46, 0.8);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.archive-month-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-main);
+}
+
+.archive-month-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.archive-month-count {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.archive-manual-tag {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.archive-month-metrics {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.archive-metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 11.5px;
+}
+
+.archive-metric-label {
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+
+.archive-metric-val {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.archive-metric.savings .archive-metric-val {
+  color: #10b981;
+}
+
+.archive-metric.positive .archive-metric-val {
+  color: #38bdf8;
+}
+
+.archive-metric.negative .archive-metric-val {
+  color: #f43f5e;
+}
+
+.archive-month-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-left: 12px;
+  border-left: 2px solid rgba(99, 102, 241, 0.2);
 }
 
 /* Data Table */
@@ -1308,17 +1711,42 @@
    ========================================================= */
 @media (max-width: 768px) {
   .top-nav {
-    padding: 14px 16px;
+    padding: 12px 16px;
     gap: 10px;
   }
 
+  .nav-right-area {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .nav-right-metric {
+    padding: 5px 10px;
+    gap: 6px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+  }
+
+  .metric-val {
+    font-size: 13px;
+  }
+
   .content-container {
-    padding: 24px 16px 80px;
-    gap: 28px;
+    padding: 20px 16px 80px;
+    gap: 24px;
   }
 
   .page-title {
     font-size: 22px;
+  }
+
+  .cutoffs-controls-group {
+    width: 100%;
+    justify-content: space-between;
   }
 
   /* HORIZONTAL SLIDING EFFECT (SWIPE CAROUSEL) FOR CARDS */
@@ -1348,15 +1776,29 @@
   }
 
   .savings-tile {
-    flex: 0 0 78vw;
-    max-width: 280px;
+    flex: 0 0 82vw;
+    max-width: 290px;
     scroll-snap-align: start;
     scroll-snap-stop: normal;
   }
 
   .tile-action-icon-btn,
   .btn-del-row {
-    opacity: 0.8 !important;
+    opacity: 0.85 !important;
+  }
+
+  .cutoff-carousel-nav {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+
+  .cutoff-nav-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cutoff-nav-pill {
+    max-width: 130px;
   }
 
   .cutoff-header-row {
@@ -1364,13 +1806,60 @@
     gap: 10px;
   }
 
+  .cutoff-meta-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
   .cutoff-title-input {
     font-size: 13.5px;
+  }
+
+  .cutoff-salary-input {
+    width: 80px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 10px;
   }
 
   .cutoff-summary-strip {
     justify-content: flex-start;
     padding: 12px 14px;
-    gap: 14px;
+    gap: 10px 14px;
+  }
+
+  .archive-month-body {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .archive-month-metrics {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-email-text {
+    display: none;
+  }
+
+  .nav-user-badge {
+    padding: 4px 6px;
+    gap: 6px;
+  }
+
+  .metric-label {
+    display: none;
+  }
+
+  .cutoff-header-actions {
+    width: 100%;
+    justify-content: flex-end;
   }
 }
