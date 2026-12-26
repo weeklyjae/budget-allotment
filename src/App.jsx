@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { 
-  Plus, 
-  Trash2, 
+import {
+  Plus,
+  Trash2,
   LogOut,
   PiggyBank,
   Calendar,
@@ -16,19 +16,19 @@ import {
   ChevronLeft
 } from 'lucide-react';
 import './App.css';
-import { 
-  auth, 
-  db, 
-  googleProvider, 
+import {
+  auth,
+  db,
+  googleProvider,
   hasValidConfig,
-  signInWithPopup, 
-  signInWithEmailAndPassword, 
-  createUserWithEmailAndPassword, 
-  signOut, 
+  signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
   onAuthStateChanged,
-  doc, 
-  setDoc, 
-  onSnapshot 
+  doc,
+  setDoc,
+  onSnapshot
 } from './firebase';
 import AuthModal from './AuthModal';
 
@@ -301,13 +301,18 @@ export default function App() {
     }
   };
 
-  // Calculation helpers
+  const isCutoffArchived = (cutoff) =>
+    cutoff.archived === true || getCutoffMonth(cutoff, currentMonthKey) < currentMonthKey;
+
+  // Calculation helpers (only active/current cutoffs count toward fund balances)
   const getFundCutoffAllotment = (fundId) => {
-    return cutoffs.reduce((sum, cutoff) => {
-      return sum + (cutoff.items || [])
-        .filter(item => item.fundId === fundId && (item.category === 'Savings' || !!item.fundId))
-        .reduce((sub, item) => sub + (Number(item.amount) || 0), 0);
-    }, 0);
+    return cutoffs
+      .filter(cutoff => !isCutoffArchived(cutoff))
+      .reduce((sum, cutoff) => {
+        return sum + (cutoff.items || [])
+          .filter(item => item.fundId === fundId && (item.category === 'Savings' || !!item.fundId))
+          .reduce((sub, item) => sub + (Number(item.amount) || 0), 0);
+      }, 0);
   };
 
   const getFundTotal = (fund) => {
@@ -498,9 +503,6 @@ export default function App() {
   const activeFunds = savingsFunds.filter((f) => !f.archived);
   const archivedFunds = savingsFunds.filter((f) => Boolean(f.archived));
   const displayedFunds = fundView === 'active' ? activeFunds : archivedFunds;
-
-  const isCutoffArchived = (cutoff) =>
-    cutoff.archived === true || getCutoffMonth(cutoff, currentMonthKey) < currentMonthKey;
 
   const activeCutoffs = cutoffs.filter((c) => !isCutoffArchived(c));
   const archivedCutoffs = cutoffs.filter((c) => isCutoffArchived(c));
@@ -778,7 +780,7 @@ export default function App() {
   // If not logged in or Firebase credentials not configured yet, show the AuthModal with the credentials setup drawer
   if (!user && !authLoading) {
     return (
-      <AuthModal 
+      <AuthModal
         onLogin={handleEmailAuth}
         onGoogleLogin={handleGoogleAuth}
         error={authError}
@@ -831,8 +833,8 @@ export default function App() {
               <span className="user-email-text" title={user.email}>
                 {user.email || user.displayName}
               </span>
-              <button 
-                className="btn-signout" 
+              <button
+                className="btn-signout"
                 title="Sign out of Firebase"
                 onClick={handleSignOut}
               >
@@ -920,8 +922,8 @@ export default function App() {
                 const fundColor = fund.color || '#10b981';
 
                 return (
-                  <div 
-                    key={fund.id} 
+                  <div
+                    key={fund.id}
                     className={`savings-tile ${fund.archived ? 'is-archived' : ''}`}
                     style={{ '--tile-color': fundColor }}
                   >
@@ -948,9 +950,9 @@ export default function App() {
                       </div>
 
                       <div className="tile-top-actions">
-                        <button 
+                        <button
                           type="button"
-                          className="tile-action-icon-btn" 
+                          className="tile-action-icon-btn"
                           title="Change card color"
                           onClick={(e) => handleColorTriggerClick(e, fund.id)}
                         >
@@ -975,10 +977,10 @@ export default function App() {
                             <Archive size={13} />
                           </button>
                         )}
-                        <button 
+                        <button
                           type="button"
-                          className="tile-action-icon-btn delete" 
-                          title="Delete fund" 
+                          className="tile-action-icon-btn delete"
+                          title="Delete fund"
                           onClick={() => handleDeleteFund(fund.id)}
                         >
                           <Trash2 size={13} />
@@ -991,7 +993,7 @@ export default function App() {
                       <div className="tile-balance-header">
                         <span className="tile-label-small">Current Amount</span>
                         {cutoffAllotted > 0 && (
-                          <span className="tile-allotment-note" title="Total allotted from cutoffs below">
+                          <span className="tile-allotment-note" title="Total allotted from current cutoffs">
                             (+₱{cutoffAllotted.toLocaleString('en-US', { minimumFractionDigits: 2 })})
                           </span>
                         )}
@@ -1159,7 +1161,7 @@ export default function App() {
                   <div className="archive-info-note">
                     <Archive size={13} />
                     <span>
-                      Cut-offs before <strong>{formatMonthLabel(currentMonthKey)}</strong> or manually archived are grouped by month here and still count toward your Savings Funds balances.
+                      Cut-offs before <strong>{formatMonthLabel(currentMonthKey)}</strong> or manually archived are grouped by month here and are not counted in your Savings Funds balances.
                     </span>
                   </div>
 
